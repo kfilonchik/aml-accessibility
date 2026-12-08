@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ENHANCE · Metropolitan mobility atlas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Travel sustainability, public transport accessibility, travel time and modal split in the Lisbon and Amsterdam metropolitan areas. ENHANCE project, NOVA IMS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
+<link rel="stylesheet" href="assets/css/atlas.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <a class="brand" href="aml_transit_atlas.html" title="ENHANCE, start page">
+      <span id="nova-badge" aria-hidden="true"><svg id="nova-mark" viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg" fill="#ffffff">
+        <rect x="3" y="0" width="1.05" height="1.05"/><rect x="4" y="0" width="1.05" height="1.05"/><rect x="5" y="0" width="1.05" height="1.05"/>
+        <rect x="2" y="1" width="1.05" height="1.05"/><rect x="6" y="1" width="1.05" height="1.05"/>
+        <rect x="1" y="2" width="1.05" height="1.05"/><rect x="7" y="2" width="1.05" height="1.05"/>
+        <rect x="0" y="3" width="1.05" height="1.05"/><rect x="8" y="3" width="1.05" height="1.05"/>
+        <rect x="0" y="4" width="1.05" height="1.05"/><rect x="8" y="4" width="1.05" height="1.05"/>
+        <rect x="0" y="5" width="1.05" height="1.05"/><rect x="8" y="5" width="1.05" height="1.05"/>
+        <rect x="1" y="6" width="1.05" height="1.05"/><rect x="7" y="6" width="1.05" height="1.05"/>
+        <rect x="2" y="7" width="1.05" height="1.05"/><rect x="6" y="7" width="1.05" height="1.05"/>
+        <rect x="3" y="8" width="1.05" height="1.05"/><rect x="4" y="8" width="1.05" height="1.05"/><rect x="5" y="8" width="1.05" height="1.05"/>
+      </svg></span>
+      <span class="nova-word"><span class="n1">NOVA IMS</span><span class="n2">INFORMATION MANAGEMENT SCHOOL</span></span>
+      <span class="divider"></span>
+      <span class="wordmark">ENHANCE</span>
+    </a>
+
+    <nav class="area-switch" id="area-switch" aria-label="Metropolitan area"></nav>
+
+    <nav class="header-links" aria-label="Project">
+      <a id="act-about" target="_blank" rel="noopener" title="Methodological report (PDF)" hidden>About</a>
+      <button id="act-data" type="button" aria-haspopup="dialog" aria-controls="data-dialog">Data</button>
+      <a id="act-github" target="_blank" rel="noopener" title="Source code on GitHub" aria-label="GitHub" hidden><svg data-icon="github"></svg></a>
+    </nav>
+  </header>
+
+  <div id="shell">
+    <aside id="sidebar" aria-label="Atlas controls">
+      <button type="button" class="icon-btn" id="collapse-btn" title="Hide panel" aria-label="Hide side panel" aria-controls="sidebar" aria-expanded="true"><svg data-icon="panel"></svg></button>
+
+      <section id="overview" class="sec"></section>
+
+      <section class="sec">
+        <h2>Indicators</h2>
+        <ul class="ind-nav" id="ind-nav"></ul>
+      </section>
+
+      <section class="sec ind-info" id="ind-info" aria-live="polite"></section>
+
+      <section class="sec" id="dist-sec" hidden>
+        <h2>Residents by class</h2>
+        <div id="dist"></div>
+      </section>
+
+      <section class="sec">
+        <h2>Map settings</h2>
+        <div class="settings" id="settings"></div>
+      </section>
+
+      <details class="sec scatter-sec" open>
+        <summary><h2>Scatter plot</h2></summary>
+        <div class="scatter-controls">
+          <label>Horizontal <select id="sc-x"></select></label>
+          <label>Vertical <select id="sc-y"></select></label>
+          <label>Colour <select id="sc-c"></select></label>
+        </div>
+        <svg id="scatter-svg" viewBox="0 0 300 232" role="img" aria-label="Scatter plot; click a dot to select that area on the map"></svg>
+        <p class="dim small" id="scatter-note"></p>
+      </details>
+    </aside>
+
+    <div id="map-wrap">
+      <div id="maps"></div>
+      <button type="button" id="expand-btn" aria-controls="sidebar"><svg data-icon="panel"></svg>Show panel</button>
+      <div id="map-legend"></div>
+      <div id="loading">Loading…</div>
+    </div>
+  </div>
+</div>
+
+<dialog id="data-dialog" aria-labelledby="dlg-title">
+  <form method="dialog" class="dlg-close"><button class="icon-btn" type="submit" aria-label="Close" title="Close"><svg data-icon="x"></svg></button></form>
+  <h2 id="dlg-title">Download the data</h2>
+  <div id="dlg-list"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+<script src="assets/js/indicators.js"></script>
+<script src="assets/js/areas.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

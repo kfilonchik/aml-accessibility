@@ -224,11 +224,29 @@ conda env export --from-history > r5geo_environment_minimal.yml
 
 ---
 
-## 9. How to run the webmap?
+## 9. How to build and publish the website
+
+The atlas is built as a self-contained static site in `output/website/`:
 
 ```bash
-cd "/NVMESTORAGE/DATA/aml_project/webmap" && python3 -m http.server 8000
+conda activate r5geo
+cd src
+python 05a_map_data_lisbon.py      # Lisbon data    -> output/website/data/lisbon/
+python 05b_map_data_amsterdam.py   # Amsterdam data -> output/website/data/amsterdam/
+python 06_map_site.py              # page, assets, docs, file check
 ```
 
-http://localhost:8000/aml_transit_atlas.html
- 
+Preview it locally:
+
+```bash
+cd output/website && python3 -m http.server 8000
+```
+
+Then open http://localhost:8000/aml_transit_atlas.html.
+
+To publish it, copy the contents of `output/website/` into another repository, for example
+the root of a GitHub Pages repository. `output/website/README.md` explains the details.
+
+The front end source is in `src/website/`. Area-specific settings (extent, data files, field names,
+available indicators, texts, downloads) are in `src/website/assets/js/areas.js`. Shared indicator
+definitions and fixed class thresholds are in `src/website/assets/js/indicators.js`.

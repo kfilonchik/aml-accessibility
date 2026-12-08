@@ -43,6 +43,14 @@ MTS_PATCH_SERVICE = "DS_inverno"       # weekday "winter" schedule — matches e
 OUTPUT = BASE / "output"
 STATS_DIR = OUTPUT / "statistics"
 
+# ── Website (ENHANCE atlas) ──
+# output/website/ is a self-contained static site: copy it into any repository
+# and publish it (e.g. GitHub Pages). Built by 05a (Lisbon data), 05b
+# (Amsterdam data) and 06 (page, assets, docs).
+WEBSITE_DIR    = OUTPUT / "website"
+WEBSITE_DATA   = WEBSITE_DIR / "data"
+REPORT_PDF     = DATA / "webmap" / "AML_accessibility_methodological_report.pdf"   # linked by ABOUT
+
 # Accessibility time decay: S(t) = 1 / (1 + (t / IMPEDANCE_X0) ** IMPEDANCE_K)
 IMPEDANCE_X0 = 37.72  # minutes; travel time at which the weight is 0.5
 IMPEDANCE_K = 3.13    # controls how sharply the weight decreases

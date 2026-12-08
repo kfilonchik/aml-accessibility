@@ -1,10 +1,10 @@
 """
-05_webmap_data.py
+05a_map_data_lisbon.py
 
-Assembles the parish-level dataset behind the webmap
-(output/webmap/aml_transit_atlas.html): joins the travel-sustainability
-index (01), mode share (01), accessibility metric (04) and an added
-travel-time-per-parish figure into a single parish.geojson, plus a
+Assembles the Lisbon Metropolitan Area (AML) data of the ENHANCE atlas
+website: joins the travel-sustainability index (01), mode share (01),
+accessibility metric (04) and an added travel-time-per-parish figure into a
+single parishes.geojson, plus a
 municipality boundary/label layer dissolved from the same source.
 
 Travel time per parish: minutes needed to reach a given share (10% / 25% /
@@ -25,18 +25,15 @@ to the accessibility metric (04), which is also population-weighted.
 Read batch-by-batch like 04_accessibility_metric.py, so the full matrix is
 never held in memory.
 
-Finally publishes the page itself: copies templates/aml_transit_atlas.html
-(which already contains the ABOUT / DATA / GitHub buttons) and the parish
-CSV (the DATA download) next to the GeoJSON layers.
+Also copies the parish CSV (the DATA download) next to the GeoJSON layers.
+Amsterdam data: 05b_map_data_amsterdam.py. Page, assets and docs:
+06_map_site.py.
 
-Output (all under output/webmap/):
-  parish.geojson
+Output (all under output/website/data/lisbon/):
+  parishes.geojson
   municipalities.geojson
   municipality_labels.geojson
-  aml_transit_atlas.html
   AML_accessibility_parishes.csv
-Expected to be placed there by hand (linked by the ABOUT button):
-  AML_accessibility_methodological_report.pdf
 """
 
 from __future__ import annotations
@@ -49,18 +46,16 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from config import BGRI_BUFFER_PATH, BGRI_PATH, BASE, DATA, MATRICES
+from config import BGRI_BUFFER_PATH, BGRI_PATH, DATA, MATRICES, WEBSITE_DATA
 
-WEBMAP_DIR = BASE / "output" / "webmap"
-WEBMAP_DIR.mkdir(parents=True, exist_ok=True)
+OUT_DIR = WEBSITE_DATA / "lisbon"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 STATS_DIR = DATA / "ine_statistics"
 PARISH_CONVERSION_PATH = DATA / "polygons" / "dtmnfr21_to_2024_parish_name_conversion.csv"
 PARISH_2024_GEOM_PATH = STATS_DIR / "IndicatorsFreguesia.geojson"
 
-HTML_TEMPLATE = Path(__file__).parent / "templates" / "aml_transit_atlas.html"
 CSV_NAME = "AML_accessibility_parishes.csv"
-REPORT_NAME = "AML_accessibility_methodological_report.pdf"
 
 POP_THRESHOLDS = [0.10, 0.25, 0.50]  # fractions of total AML + buffer population
 
@@ -127,7 +122,7 @@ def compute_time_to_population(aml_pop: pd.Series, buffer_pop: pd.Series) -> pd.
 
 def main() -> None:
     print("=" * 78)
-    print("05  Assemble webmap parish dataset")
+    print("05a  Assemble website data: Lisbon Metropolitan Area (parishes)")
     print("=" * 78)
 
     print("\n[1] Computing time-to-population-share per BGRI cell …")
@@ -201,29 +196,26 @@ def main() -> None:
     parish["geometry"] = parish.geometry.simplify(0.0003, preserve_topology=True)
     print(f"    {len(parish)} parishes assembled")
 
-    parish.to_file(WEBMAP_DIR / "parish.geojson", driver="GeoJSON")
-    print(f"\n  Saved {WEBMAP_DIR / 'parish.geojson'}")
+    parish.to_file(OUT_DIR / "parishes.geojson", driver="GeoJSON")
+    print(f"\n  Saved {OUT_DIR / 'parishes.geojson'}")
 
     print("\n[4] Building municipality boundary + label layers …")
     muni_src = bgri.to_crs("EPSG:3763")
     municipalities = muni_src[["Municipality", "geometry"]].dissolve("Municipality").reset_index()
     municipalities = municipalities.to_crs("EPSG:4326")
     municipalities["geometry"] = municipalities.geometry.simplify(0.0005, preserve_topology=True)
-    municipalities.to_file(WEBMAP_DIR / "municipalities.geojson", driver="GeoJSON")
+    municipalities.to_file(OUT_DIR / "municipalities.geojson", driver="GeoJSON")
 
     labels = municipalities.copy()
     labels["geometry"] = labels.to_crs("EPSG:3763").geometry.representative_point().to_crs("EPSG:4326")
-    labels[["Municipality", "geometry"]].to_file(WEBMAP_DIR / "municipality_labels.geojson", driver="GeoJSON")
-    print(f"  Saved {WEBMAP_DIR / 'municipalities.geojson'}")
-    print(f"  Saved {WEBMAP_DIR / 'municipality_labels.geojson'}")
+    labels[["Municipality", "geometry"]].to_file(OUT_DIR / "municipality_labels.geojson", driver="GeoJSON")
+    print(f"  Saved {OUT_DIR / 'municipalities.geojson'}")
+    print(f"  Saved {OUT_DIR / 'municipality_labels.geojson'}")
 
-    print("\n[5] Publishing the atlas page and CSV download …")
-    copyfile(HTML_TEMPLATE, WEBMAP_DIR / "aml_transit_atlas.html")
-    copyfile(STATS_DIR / CSV_NAME, WEBMAP_DIR / CSV_NAME)
-    print(f"  Saved {WEBMAP_DIR / 'aml_transit_atlas.html'}")
-    print(f"  Saved {WEBMAP_DIR / CSV_NAME}")
-    if not (WEBMAP_DIR / REPORT_NAME).is_file():
-        print(f"  WARNING: {REPORT_NAME} not found in {WEBMAP_DIR} -- the ABOUT button will be a dead link")
+    print("\n[5] Copying the CSV download …")
+    copyfile(STATS_DIR / CSV_NAME, OUT_DIR / CSV_NAME)
+    print(f"  Saved {OUT_DIR / CSV_NAME}")
+    print("\n  Next: python 06_map_site.py (page, assets, docs)")
 
     print("\nDone.")
 
