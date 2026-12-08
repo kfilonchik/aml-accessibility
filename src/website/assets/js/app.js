@@ -432,7 +432,6 @@ const state = {
   mode: "single",                // "single" | "compare"
   areas: [AREA_ORDER[0]],         // area ids, one per visible pane
   indicator: "sustain", metric: "tsi",
-  settings: { unitLabels: true, muniLabels: true, muniLines: true, pt: true },
   scatter: { x: "access_index", y: "tsi", color: "" },   // color "" = area colour / single colour
 };
 const panes = [];
@@ -507,7 +506,7 @@ async function setView({ mode, areas, indicator, metric, animate = true }) {
     p.atlas.setArea(p.area, p.data, animate);
     p.atlas.setMetric(state.metric);
   });
-  applySettings();
+  applyLayerVisibility();
   renderSidebar();
   updateHash();
   showLoading(false);
@@ -571,7 +570,6 @@ function renderSidebar() {
   renderIndicatorNav();
   renderIndicatorInfo();
   renderDistribution();
-  renderSettings();
   renderScatter();
 }
 
@@ -672,26 +670,16 @@ function renderDistribution() {
   $("#dist").innerHTML = `${bars}<p class="dim small">Share of residents living in areas of each class (colours as on the map). Hover a segment for its share.</p>`;
 }
 
-const SETTINGS = [
-  { key: "unitLabels", layers: ["unit-labels"], available: () => true, label: a => a.units.namesSetting },
-  { key: "muniLabels", layers: ["muni-labels"], available: d => !!d.muniLabels, label: () => "Municipality names" },
-  { key: "muniLines",  layers: ["munis-line"],  available: d => !!d.munis,      label: () => "Municipality boundaries" },
-  { key: "pt",         layers: ["pt-line", "pt-point"], available: d => !!d.pt, label: () => "Public transport network" },
+// Optional overlay layers: always shown when the area has the data for them.
+const OVERLAYS = [
+  { layers: ["unit-labels"],          available: () => true },
+  { layers: ["muni-labels"],          available: d => !!d.muniLabels },
+  { layers: ["munis-line"],           available: d => !!d.munis },
+  { layers: ["pt-line", "pt-point"],  available: d => !!d.pt },
 ];
 
-function renderSettings() {
-  const ps = activePanes();
-  const items = SETTINGS.filter(s => ps.some(p => s.available(p.data)));
-  const unitLabel = state.mode === "compare" ? "Unit names" : ps[0].area.units.namesSetting;
-  $("#settings").innerHTML = items.map(s => {
-    const onlyIn = ps.filter(p => s.available(p.data));
-    const note = state.mode === "compare" && onlyIn.length < ps.length ? ` <span class="dim">(${esc(onlyIn.map(p => p.area.shortName).join(", "))} only)</span>` : "";
-    return `<label><input type="checkbox" data-setting="${s.key}" ${state.settings[s.key] ? "checked" : ""}> ${esc(s.key === "unitLabels" ? unitLabel : s.label(ps[0].area))}${note}</label>`;
-  }).join("");
-}
-
-function applySettings() {
-  activePanes().forEach(p => SETTINGS.forEach(s => p.atlas.setVisible(s.layers, state.settings[s.key] && s.available(p.data))));
+function applyLayerVisibility() {
+  activePanes().forEach(p => OVERLAYS.forEach(o => p.atlas.setVisible(o.layers, o.available(p.data))));
 }
 
 /* --- scatter ----------------------------------------------------------- */
@@ -786,11 +774,6 @@ function init() {
   });
   $("#ind-info").addEventListener("change", e => {
     if (e.target.name === "measure") setIndicator(state.indicator, e.target.value);
-  });
-  $("#settings").addEventListener("change", e => {
-    const key = e.target.dataset.setting; if (!key) return;
-    state.settings[key] = e.target.checked;
-    applySettings();
   });
   [["x", "x"], ["y", "y"], ["c", "color"]].forEach(([k, key]) => $("#sc-" + k).addEventListener("change", e => { state.scatter[key] = e.target.value; drawScatter(); }));
   $("#scatter-svg").addEventListener("click", e => {

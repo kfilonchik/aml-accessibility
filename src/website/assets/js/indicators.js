@@ -53,11 +53,6 @@ ATLAS.METRICS = {
     domain: [0, 100], breaks: [10, 20, 30, 40, 50, 60, 70, 80], palette: PAL.BuPu9,
     better: "high", comparability: CMP_INDEX,
   },
-  access_raw: {
-    label: "Accessible population (before normalisation)", short: "Accessible population", unit: "", digits: 0, compact: true,
-    domain: [0, null], breaks: [50000, 100000, 200000, 300000, 400000, 500000, 600000], palette: PAL.BuPu8,
-    better: "high", comparability: CMP_REGIONAL,
-  },
   tt_10: {
     label: "Time to reach 10% of the population", short: "Time to 10% of pop.", unit: " min", digits: 0,
     domain: [0, 120], breaks: [40, 50, 60, 70, 80, 90, 100, 110], palette: PAL.YlOrRd9,
@@ -104,7 +99,7 @@ ATLAS.METRICS = {
  * when it provides at least one of its metrics. */
 ATLAS.INDICATORS = [
   { id: "sustain", label: "Sustainability",                 icon: "leaf",  metrics: ["tsi"] },
-  { id: "access",  label: "Public Transport Accessibility", icon: "tram",  metrics: ["access_index", "access_raw"] },
+  { id: "access",  label: "Public Transport Accessibility", icon: "tram",  metrics: ["access_index"] },
   { id: "time",    label: "Travel Time",                    icon: "clock", metrics: ["tt_10", "tt_25", "tt_50"] },
   { id: "mode",    label: "Modal Split",                    icon: "pie",   metrics: ["pct_pt", "pct_car", "pct_active", "pct_other", "pct_zero_car"] },
 ];

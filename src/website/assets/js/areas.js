@@ -29,7 +29,7 @@ ATLAS.AREAS = {
     shortName: "Lisbon",
     country: "Portugal",
     color: "#2f6fb0",        // identifies the area in comparison charts
-    units: { singular: "parish", plural: "parishes", typeLabel: "Parish", namesSetting: "Parish names" },
+    units: { singular: "parish", plural: "parishes", typeLabel: "Parish" },
     bounds: [[-9.50052661, 38.40907442], [-8.49097213, 39.06471838]],
     unitLabelMinZoom: 10.5,
     layers: {
@@ -43,7 +43,6 @@ ATLAS.AREAS = {
     metrics: {
       tsi:          { field: "TSI" },
       access_index: { field: "access_raw_normalized" },
-      access_raw:   { field: "access_raw", label: "Weighted accessible population (before normalisation)" },
       tt_10:        { field: "time_to_pop_10" },
       tt_25:        { field: "time_to_pop_25" },
       tt_50:        { field: "time_to_pop_50" },
@@ -93,7 +92,7 @@ ATLAS.AREAS = {
     shortName: "Amsterdam",
     country: "Netherlands",
     color: "#d0702a",
-    units: { singular: "postcode area", plural: "postcode areas", typeLabel: "Postcode area (PC4)", namesSetting: "Postcode labels" },
+    units: { singular: "postcode area", plural: "postcode areas", typeLabel: "Postcode area (PC4)" },
     bounds: [[4.435139, 52.165929], [5.60587, 52.692186]],
     unitLabelMinZoom: 11.5,
     layers: {
@@ -109,7 +108,6 @@ ATLAS.AREAS = {
     metrics: {
       tsi:          { field: "TSI_index_0_100" },
       access_index: { field: "MRA_access_to_population_index_0_100", label: "Population accessibility index (0–100)" },
-      access_raw:   { field: "MRA_access_to_population", label: "Population accessibility (before normalisation)" },
       pct_pt:       { field: "prop_PT_trips", scale: 100 },
       pct_car:      { field: "prop_car_trips", scale: 100 },
       pct_active:   { field: "prop_AT_trips", scale: 100 },
@@ -125,8 +123,8 @@ ATLAS.AREAS = {
         sources: "TSI_ACCESS_index_MRA_NL dataset (PC4, Amersfoort / RD New).",
       },
       access: {
-        desc: "Population accessibility per postcode area: the population accessibility index rescaled to 0–100, and the original calculated value before normalisation.",
-        method: "Fields MRA_access_to_population_index_0_100 (rescaled to 0–100) and MRA_access_to_population (original calculated value, before normalisation), shown as delivered.",
+        desc: "Population accessibility per postcode area: the population accessibility index rescaled to 0–100.",
+        method: "Field MRA_access_to_population_index_0_100 (rescaled to 0–100), shown as delivered.",
         sources: "TSI_ACCESS_index_MRA_NL dataset (PC4, Amersfoort / RD New).",
       },
       mode: {

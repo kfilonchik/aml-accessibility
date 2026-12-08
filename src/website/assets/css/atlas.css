@@ -119,10 +119,6 @@ details.method p.src{ color:var(--ink-3); }
 .dist-bar{ display:flex; height:14px; background:#eeeeea; }
 .dist-bar span{ height:100%; }
 
-/* settings */
-.settings{ display:flex; flex-direction:column; gap:4px; }
-.settings label{ display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--ink-2); }
-.settings input{ margin:0; accent-color:var(--blue); }
 
 /* scatter */
 .scatter-sec summary{ cursor:pointer; list-style:none; }
