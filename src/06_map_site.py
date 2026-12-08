@@ -2,27 +2,24 @@
 06_map_site.py
 
 Builds the ENHANCE atlas website in output/website/: a self-contained static
-site that can be copied as-is into another repository and published (GitHub
-Pages, Netlify, any static web server). Run after the data scripts:
+site that can be copied as-is into another repository and published on any
+static host (e.g. Cloudflare Pages). Run after the data scripts:
 
   05a_map_data_lisbon.py      -> output/website/data/lisbon/
   05b_map_data_amsterdam.py   -> output/website/data/amsterdam/
   06_map_site.py              -> page, assets, docs (this script)
 
 Steps
-  1. copies the front end from src/website/ (aml_transit_atlas.html, index.html redirect, assets/, README.md);
+  1. copies the front end from src/website/ (aml_transit_atlas.html, assets/, README.md);
   2. copies the methodological report linked by ABOUT into docs/;
-  3. adds .nojekyll (GitHub Pages serves the folder unchanged);
-  4. checks that every data file the area configuration
+  3. checks that every data file the area configuration
      (assets/js/areas.js) refers to exists, so the published site has no
      dead layers or download links.
 
 Resulting layout:
   output/website/
     aml_transit_atlas.html    the atlas
-    index.html                redirect to the atlas
     README.md
-    .nojekyll
     assets/css/atlas.css
     assets/js/indicators.js   shared indicators, palettes, thresholds
     assets/js/areas.js        one configuration per metropolitan area
@@ -65,8 +62,6 @@ def main() -> None:
         print(f"  Saved {docs / REPORT_PDF.name}")
     else:
         print(f"  WARNING: {REPORT_PDF} not found")
-
-    (WEBSITE_DIR / ".nojekyll").touch()
 
     print("\n[3] Checking files referenced by assets/js/areas.js …")
     missing = [rel for rel in referenced_files(WEBSITE_DIR / "assets" / "js" / "areas.js")

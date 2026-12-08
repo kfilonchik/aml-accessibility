@@ -244,8 +244,8 @@ cd output/website && python3 -m http.server 8000
 
 Then open http://localhost:8000/aml_transit_atlas.html.
 
-To publish it, copy the contents of `output/website/` into another repository, for example
-the root of a GitHub Pages repository. `output/website/README.md` explains the details.
+To publish it, copy the contents of `output/website/` into another repository and deploy it
+as a static site (for example with Cloudflare Pages). `output/website/README.md` explains the details.
 
 The front end source is in `src/website/`. Area-specific settings (extent, data files, field names,
 available indicators, texts, downloads) are in `src/website/assets/js/areas.js`. Shared indicator

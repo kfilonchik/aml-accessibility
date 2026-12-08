@@ -8,9 +8,9 @@ This folder is a complete static website: there's no build step and nothing to i
 
 ## Publish
 
-- **GitHub Pages:** copy the contents of this folder to the root of a repository
-  (or to a `docs/` folder). Then, under *Settings → Pages*, select that branch and folder.
-- **Any web server:** upload the folder as is.
+Upload the folder as is to any static host, for example Cloudflare Pages
+(no build command; the output directory is this folder). The atlas is
+`aml_transit_atlas.html`.
 
 ## Preview locally
 
@@ -26,7 +26,6 @@ work, because browsers block loading the data files that way.
 | Path | |
 |---|---|
 | `aml_transit_atlas.html` | the atlas |
-| `index.html` | redirects to the atlas, so the site's root address works |
 | `assets/js/areas.js` | one configuration per metropolitan area (extent, data files, fields, texts, downloads) |
 | `assets/js/indicators.js` | shared indicator definitions, colour palettes and fixed class thresholds |
 | `assets/js/app.js` | the application: single-area and compare view |

@@ -45,7 +45,7 @@ STATS_DIR = OUTPUT / "statistics"
 
 # ── Website (ENHANCE atlas) ──
 # output/website/ is a self-contained static site: copy it into any repository
-# and publish it (e.g. GitHub Pages). Built by 05a (Lisbon data), 05b
+# and publish it (e.g. Cloudflare Pages). Built by 05a (Lisbon data), 05b
 # (Amsterdam data) and 06 (page, assets, docs).
 WEBSITE_DIR    = OUTPUT / "website"
 WEBSITE_DATA   = WEBSITE_DIR / "data"
