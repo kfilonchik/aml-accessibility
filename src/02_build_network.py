@@ -1,12 +1,12 @@
 """
 02_build_network.py
 
-Prepares the OSM street extract that 03_travel_time_matrices.py needs:
+Prepares the OSM street extract that 04_travel_time_matrices.py needs:
 downloads the Portugal extract (Geofabrik) and clips it to the AML bounding
 box plus config.OSM_BBOX_BUFFER_M, writing config.OSM_PBF_AML_PATH.
 
 Files that already exist are reused, so rerunning is safe. The routable
-network itself is built (and cached) by r5py in script 03.
+network itself is built (and cached) by r5py in script 04.
 
 Clipping needs the `osmium` command:
   conda install -c conda-forge osmium-tool

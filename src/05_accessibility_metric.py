@@ -1,5 +1,5 @@
 """
-04_accessibility_metric.py
+05_accessibility_metric.py
 
 Gravity-style public-transport accessibility per AML BGRI cell, rolled up to
 2024 parishes (D.A. Smith's "simple accessibility to population"):
@@ -17,7 +17,7 @@ access_raw_normalized is access_raw min-max scaled to 0-100 over AML cells; it
 is a relative score, not a percentage of population. Parish scores are averages
 of the BGRI scores weighted by population and parish conversion weight.
 
-Inputs (both matrices from 03_travel_time_matrices.py must be complete):
+Inputs (both matrices from 04_travel_time_matrices.py must be complete):
   config.MATRICES/aml_matrix_batch_*.parquet
   config.MATRICES/aml_to_buffer_batch_*.parquet
 
@@ -60,7 +60,7 @@ def impedance(travel_time_min: np.ndarray) -> np.ndarray:
 
 
 def load_population(path: Path) -> pd.Series:
-    """Population per BGRI cell, in the same ID order as script 03."""
+    """Population per BGRI cell, in the same ID order as script 04."""
     bgri = gpd.read_file(path, columns=["BGRI2021", "N_INDIVIDUOS"], ignore_geometry=True)
     pop = bgri.set_index(bgri["BGRI2021"].str.strip())["N_INDIVIDUOS"].astype(float)
     if pop.isna().any():
@@ -78,7 +78,7 @@ def matrix_batches(prefix: str, n_origins: int, n_destinations: int) -> tuple[li
     n_batches = (n_origins + size - 1) // size
     paths = [MATRICES / f"{prefix}_batch_{i:03d}.parquet" for i in range(n_batches)]
     if set(MATRICES.glob(f"{prefix}_batch_*.parquet")) != set(paths):
-        raise ValueError(f"{prefix}: missing or unexpected batch files; finish script 03 first")
+        raise ValueError(f"{prefix}: missing or unexpected batch files; finish script 04 first")
     return paths, manifest
 
 
@@ -172,7 +172,7 @@ def add_tsi(parish: pd.DataFrame, conversion: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> None:
     print("=" * 78)
-    print("04  PT accessibility to population (BGRI + parish)")
+    print("05  PT accessibility to population (BGRI + parish)")
     print("=" * 78)
 
     print("\n[1] Loading AML and buffer population …")

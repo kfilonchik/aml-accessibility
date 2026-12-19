@@ -1,15 +1,15 @@
 """
-05a_map_data_lisbon.py
+06a_map_data_lisbon.py
 
 Assembles the Lisbon Metropolitan Area (AML) data of the ENHANCE atlas
 website: joins the travel-sustainability index (01), mode share (01),
-accessibility metric (04) and an added travel-time-per-parish figure into a
+accessibility metric (05) and an added travel-time-per-parish figure into a
 single parishes.geojson, plus a
 municipality boundary/label layer dissolved from the same source.
 
 Travel time per parish: minutes needed to reach a given share (10% / 25% /
 50%) of the combined AML + 75 km buffer population, summing destination
-population (AML -> AML and AML -> buffer matrices from script 03) in ascending
+population (AML -> AML and AML -> buffer matrices from script 04) in ascending
 travel-time order until the threshold is crossed -- a standard cumulative-
 accessibility statistic (same family as "jobs reachable within 30/60 min").
 
@@ -20,14 +20,14 @@ around 65-100 min for every parish -- technically correct but a poor proxy
 for "typical travel time", since it's dominated by far-flung cross-region
 pairs rather than by where people actually live. The population-threshold
 statistic answers a more meaningful question and stays directly comparable
-to the accessibility metric (04), which is also population-weighted.
+to the accessibility metric (05), which is also population-weighted.
 
-Read batch-by-batch like 04_accessibility_metric.py, so the full matrix is
+Read batch-by-batch like 05_accessibility_metric.py, so the full matrix is
 never held in memory.
 
 Also copies the parish CSV (the DATA download) next to the GeoJSON layers.
-Amsterdam data: 05b_map_data_amsterdam.py. Page, assets and docs:
-06_map_site.py.
+Amsterdam data: 06b_map_data_amsterdam.py. Page, assets and docs:
+07_map_site.py.
 
 Output (all under output/website/data/lisbon/):
   parishes.geojson
@@ -61,7 +61,7 @@ POP_THRESHOLDS = [0.10, 0.25, 0.50]  # fractions of total AML + buffer populatio
 
 
 def load_population(path: Path) -> pd.Series:
-    """Population per BGRI cell (same ID handling as script 04)."""
+    """Population per BGRI cell (same ID handling as script 05)."""
     bgri = gpd.read_file(path, columns=["BGRI2021", "N_INDIVIDUOS"], ignore_geometry=True)
     pop = bgri.set_index(bgri["BGRI2021"].str.strip())["N_INDIVIDUOS"].astype(float)
     if pop.isna().any():
@@ -78,7 +78,7 @@ def matrix_batches(prefix: str, n_origins: int, n_destinations: int) -> list[Pat
     size = manifest["origin_batch_size"]
     paths = [MATRICES / f"{prefix}_batch_{i:03d}.parquet" for i in range((n_origins + size - 1) // size)]
     if set(MATRICES.glob(f"{prefix}_batch_*.parquet")) != set(paths):
-        raise ValueError(f"{prefix}: missing or unexpected batch files; finish script 03 first")
+        raise ValueError(f"{prefix}: missing or unexpected batch files; finish script 04 first")
     return paths
 
 
@@ -122,7 +122,7 @@ def compute_time_to_population(aml_pop: pd.Series, buffer_pop: pd.Series) -> pd.
 
 def main() -> None:
     print("=" * 78)
-    print("05a  Assemble website data: Lisbon Metropolitan Area (parishes)")
+    print("06a  Assemble website data: Lisbon Metropolitan Area (parishes)")
     print("=" * 78)
 
     print("\n[1] Computing time-to-population-share per BGRI cell …")
@@ -140,7 +140,7 @@ def main() -> None:
     parish_src = bgri.dropna(subset=["Dicofre"]).copy()
     parish_src["Dicofre"] = parish_src["Dicofre"].astype(str).str.zfill(6)
 
-    # Same 2016 (dtmnfr16) -> 2024 (dtmnfr24) conversion as 04_accessibility_metric.py:
+    # Same 2016 (dtmnfr16) -> 2024 (dtmnfr24) conversion as 05_accessibility_metric.py:
     # weight=1 for the 114 non-split parishes, fractional (summing to 1 per
     # old code) for the 4 that split into multiple 2024 parishes. Applied to
     # both the numerator and denominator of the population-weighted mean.
@@ -173,7 +173,7 @@ def main() -> None:
         access[col] = access["Dicofre"].map(tt_by_parish[col])
 
     # Geometry: the real 2024 parish boundary layer (same one used by
-    # 04_accessibility_metric.py), not BGRI polygons dissolved by the old
+    # 05_accessibility_metric.py), not BGRI polygons dissolved by the old
     # Dicofre code -- conversion weights are for statistic redistribution
     # only and must never be used to approximate geometry.
     parishes_2024 = gpd.read_file(PARISH_2024_GEOM_PATH)
@@ -215,7 +215,7 @@ def main() -> None:
     print("\n[5] Copying the CSV download …")
     copyfile(STATS_DIR / CSV_NAME, OUT_DIR / CSV_NAME)
     print(f"  Saved {OUT_DIR / CSV_NAME}")
-    print("\n  Next: python 06_map_site.py (page, assets, docs)")
+    print("\n  Next: python 07_map_site.py (page, assets, docs)")
 
     print("\nDone.")
 

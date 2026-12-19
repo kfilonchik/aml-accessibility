@@ -1,5 +1,5 @@
 """
-05b_map_data_amsterdam.py
+06b_map_data_amsterdam.py
 
 Prepares the Amsterdam Metropolitan Area (MRA) data of the ENHANCE atlas website
 from the delivered analysis file output/geodata/TSI_ACCESS_index_MRA_NL.geojson
@@ -35,7 +35,7 @@ Output (output/website/data/amsterdam/):
   postcodes.geojson                 map layer
   MRA_TSI_access_postcodes.csv      DATA download (attributes, no geometry)
   TSI_ACCESS_index_MRA_NL.geojson   DATA download (original file, unchanged)
-Page, assets and docs: 06_map_site.py.
+Page, assets and docs: 07_map_site.py.
 """
 
 from __future__ import annotations
@@ -62,7 +62,7 @@ INTEGER_FIELDS = ["postcode", "Total_residence", "number_of_participants", "numb
 
 def main() -> None:
     print("=" * 78)
-    print("05b  Assemble website data: Amsterdam Metropolitan Area (PC4)")
+    print("06b  Assemble website data: Amsterdam Metropolitan Area (PC4)")
     print("=" * 78)
 
     pc = gpd.read_file(SOURCE)
@@ -99,7 +99,7 @@ def main() -> None:
     for name in ["postcodes.geojson", "MRA_TSI_access_postcodes.csv", SOURCE.name]:
         print(f"  Saved {OUT_DIR / name}")
 
-    print("\n  Next: python 06_map_site.py (page, assets, docs)")
+    print("\n  Next: python 07_map_site.py (page, assets, docs)")
     print("\nDone.")
 
 
