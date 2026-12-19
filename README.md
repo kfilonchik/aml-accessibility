@@ -224,16 +224,42 @@ conda env export --from-history > r5geo_environment_minimal.yml
 
 ---
 
-## 9. How to build and publish the website
+## 9. Impedance calibration
+
+`src/03_impedance_calibration.py` fits the sigmoid decay `f(t) = 1 / (1 + (t / x0)^k)` per mode and
+mode group (walking, bicycle, bus, metro, rail, ferry, car, public transport, public transport + walking,
+bus + walking, walking + bicycle) to the Census 2021 commuting durations of AML residents (INE 0012233):
+
+```bash
+conda activate r5geo
+cd src
+python 03_impedance_calibration.py
+```
+
+Outputs: `output/statistics/impedance_parameters.csv` (x0, k, fit statistics),
+`impedance_values.csv` (f(t) per group, 0–120 min), `impedance_observed.csv` (observed vs fitted at the
+census band limits) and the figures in `output/figures/`. `IMPEDANCE_X0` and `IMPEDANCE_K` in
+`src/config.py` are the "Public transport" row.
+
+### Paper maps
+
+`src/08_paper_maps.py` draws the publication maps in the atlas style (base map, colour classes,
+labels and legend box of the website) into `output/figures/`: transport networks of the AML and of
+the 75 km buffer, the accessibility index (parishes and BGRI), TSI next to accessibility, and the TSI
+components. Run it after 05 and 06a. The first run caches Portugal's land outline in `output/cache/`.
+
+---
+
+## 10. How to build and publish the website
 
 The atlas is built as a self-contained static site in `output/website/`:
 
 ```bash
 conda activate r5geo
 cd src
-python 05a_map_data_lisbon.py      # Lisbon data    -> output/website/data/lisbon/
-python 05b_map_data_amsterdam.py   # Amsterdam data -> output/website/data/amsterdam/
-python 06_map_site.py              # page, assets, docs, file check
+python 06a_map_data_lisbon.py      # Lisbon data    -> output/website/data/lisbon/
+python 06b_map_data_amsterdam.py   # Amsterdam data -> output/website/data/amsterdam/
+python 07_map_site.py              # page, assets, docs, file check
 ```
 
 Preview it locally:
