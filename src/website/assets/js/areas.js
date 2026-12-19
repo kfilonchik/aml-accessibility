@@ -62,12 +62,12 @@ ATLAS.AREAS = {
       access: {
         desc: "Population reachable by public transport and walking, weighted by travel time, then min–max normalised 0–100 across AML BGRI origins and averaged by parish using origin population weights. Destinations include the AML and a 75 km buffer.",
         method: "Transit + walk travel-time matrix between BGRI 2021 cells (r5py, weekday departures from 08:00 within a 120-min window; maximum trip 120 min, walking ≤45 min). Destination population weighted by the decay S(t) = 1 / (1 + (t / 37.72)^3.13). Parish values are population-weighted means of their BGRI cells (2016→2024 parish conversion).",
-        sources: "INE BGRI 2021 population; GTFS feeds of Metro, CP, Fertagus, Transtejo/Soflusa, Carris Metropolitana, Carris, MTS, MobiCascais and TCB; OpenStreetMap; pipeline scripts 03_travel_time_matrices.py and 04_accessibility_metric.py.",
+        sources: "INE BGRI 2021 population; GTFS feeds of Metro, CP, Fertagus, Transtejo/Soflusa, Carris Metropolitana, Carris, MTS, MobiCascais and TCB; OpenStreetMap; pipeline scripts 04_travel_time_matrices.py and 05_accessibility_metric.py.",
       },
       time: {
         desc: "Minutes needed by transit + walk to reach the given share of the total AML + 75 km buffer population, summing destination population in ascending travel-time order.",
         method: "Per BGRI origin (08:00 weekday departure), destination population is accumulated by travel time until 10%, 25% or 50% of the AML + buffer population is reached; parish values are population-weighted means of their BGRI cells. Grey = that share is not reached within the 120-min cap.",
-        sources: "Travel-time matrices from 03_travel_time_matrices.py; INE BGRI 2021 population; pipeline script 05_webmap_data.py.",
+        sources: "Travel-time matrices from 04_travel_time_matrices.py; INE BGRI 2021 population; pipeline script 06a_map_data_lisbon.py.",
       },
       mode: {
         desc: "Share of commuters whose main mode is each category, per parish (journey to work/study).",

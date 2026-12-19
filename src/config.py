@@ -45,20 +45,30 @@ STATS_DIR = OUTPUT / "statistics"
 
 # ── Website (ENHANCE atlas) ──
 # output/website/ is a self-contained static site: copy it into any repository
-# and publish it (e.g. Cloudflare Pages). Built by 05a (Lisbon data), 05b
-# (Amsterdam data) and 06 (page, assets, docs).
+# and publish it (e.g. Cloudflare Pages). Built by 06a (Lisbon data), 06b
+# (Amsterdam data) and 07 (page, assets, docs).
 WEBSITE_DIR    = OUTPUT / "website"
 WEBSITE_DATA   = WEBSITE_DIR / "data"
 REPORT_PDF     = DATA / "webmap" / "AML_accessibility_methodological_report.pdf"   # linked by ABOUT
 
 # Accessibility time decay: S(t) = 1 / (1 + (t / IMPEDANCE_X0) ** IMPEDANCE_K)
+# Calibrated per mode by 03_impedance_calibration.py (INE 0012233, Census 2021);
+# these are its "pt" row (bus + metro + train + ship), see IMPEDANCE_PARAMS_PATH.
 IMPEDANCE_X0 = 37.72  # minutes; travel time at which the weight is 0.5
 IMPEDANCE_K = 3.13    # controls how sharply the weight decreases
+
+# ── Impedance calibration (03) ──
+INE_DURATION_COUNTS_PATH = DATA / "ine_statistics" / "ine_0012233_aml_duration_by_mode.csv"
+IMPEDANCE_CENSUS_PATH    = STATS_DIR / "impedance_census_bands.csv"
+IMPEDANCE_PARAMS_PATH    = STATS_DIR / "impedance_parameters.csv"
+IMPEDANCE_VALUES_PATH    = STATS_DIR / "impedance_values.csv"
+IMPEDANCE_OBSERVED_PATH  = STATS_DIR / "impedance_observed.csv"
+FIGS_DIR                 = OUTPUT / "figures"
 
 # Batch size for TravelTimeMatrix origin batches (memory/runtime control)
 ORIGIN_BATCH_SIZE = 2_000
 # Cap origin x destination pairs per routing call to bound batch memory use.
-# Script 03 reduces the origin batch size when destinations are numerous.
+# Script 04 reduces the origin batch size when destinations are numerous.
 MAX_MATRIX_PAIRS_PER_BATCH = 1_000_000
 
 # ── Input geometries ──

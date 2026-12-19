@@ -2,8 +2,8 @@
 # run_travel_time_matrix.sh
 #
 # Checks that the OSM extract exists (if not, creates it in the foreground
-# with 02_build_network.py), then launches 03_travel_time_matrices.py in the
-# background, using the "r5geo" conda env. Once 03 has started, it survives
+# with 02_build_network.py), then launches 04_travel_time_matrices.py in the
+# background, using the "r5geo" conda env. Once 04 has started, it survives
 # the terminal/SSH session closing.
 #
 # Usage:
@@ -11,7 +11,7 @@
 #   tail -f <printed log path>           # watch progress
 #   kill $(cat <printed pid path>)       # stop it
 #
-# Safe to re-run after a crash/interruption: 03_travel_time_matrices.py
+# Safe to re-run after a crash/interruption: 04_travel_time_matrices.py
 # checkpoints each origin batch to a .parquet file and skips batches that
 # already exist on disk.
 
@@ -60,10 +60,10 @@ else
     echo "[02_build_network.py OK, see ${LOG_FILE}]" >> "${LOG_FILE}"
 fi
 
-nohup "${PYTHON_BIN}" -u 03_travel_time_matrices.py >> "${LOG_FILE}" 2>&1 &
+nohup "${PYTHON_BIN}" -u 04_travel_time_matrices.py >> "${LOG_FILE}" 2>&1 &
 echo $! > "${PID_FILE}"
 
-echo "Started 03_travel_time_matrices.py in background."
+echo "Started 04_travel_time_matrices.py in background."
 echo "  PID:  $(cat "${PID_FILE}")"
 echo "  log:  ${LOG_FILE}"
 echo "  stop: kill \$(cat ${PID_FILE})"
