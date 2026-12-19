@@ -1,13 +1,13 @@
 """
-06_map_site.py
+07_map_site.py
 
 Builds the ENHANCE atlas website in output/website/: a self-contained static
 site that can be copied as-is into another repository and published on any
 static host (e.g. Cloudflare Pages). Run after the data scripts:
 
-  05a_map_data_lisbon.py      -> output/website/data/lisbon/
-  05b_map_data_amsterdam.py   -> output/website/data/amsterdam/
-  06_map_site.py              -> page, assets, docs (this script)
+  06a_map_data_lisbon.py      -> output/website/data/lisbon/
+  06b_map_data_amsterdam.py   -> output/website/data/amsterdam/
+  07_map_site.py              -> page, assets, docs (this script)
 
 Steps
   1. copies the front end from src/website/ (aml_transit_atlas.html, assets/, README.md);
@@ -24,8 +24,8 @@ Resulting layout:
     assets/js/indicators.js   shared indicators, palettes, thresholds
     assets/js/areas.js        one configuration per metropolitan area
     assets/js/app.js          shared application (single + compare view)
-    data/lisbon/...           from 05a
-    data/amsterdam/...        from 05b
+    data/lisbon/...           from 06a
+    data/amsterdam/...        from 06b
     docs/AML_accessibility_methodological_report.pdf
 """
 
@@ -48,7 +48,7 @@ def referenced_files(areas_js: Path) -> list[str]:
 
 def main() -> None:
     print("=" * 78)
-    print("06  Build the ENHANCE atlas website")
+    print("07  Build the ENHANCE atlas website")
     print("=" * 78)
 
     print(f"\n[1] Front end: {SITE_SRC} -> {WEBSITE_DIR}")
@@ -69,7 +69,7 @@ def main() -> None:
     for rel in referenced_files(WEBSITE_DIR / "assets" / "js" / "areas.js"):
         print(f"  {'MISSING' if rel in missing else 'ok     '} {rel}")
     if missing:
-        print("\n  WARNING: run 05a_map_data_lisbon.py / 05b_map_data_amsterdam.py to create the missing files.")
+        print("\n  WARNING: run 06a_map_data_lisbon.py / 06b_map_data_amsterdam.py to create the missing files.")
 
     print(f"\nWebsite ready: {WEBSITE_DIR}")
     print(f"Preview:  cd {WEBSITE_DIR} && python3 -m http.server 8000  ->  http://localhost:8000/aml_transit_atlas.html")
